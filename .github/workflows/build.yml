@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     tags:
-      - '**'
+      - '*-grabzy.*'
 
 jobs:
   build:
@@ -17,13 +17,15 @@ jobs:
     secrets: inherit
     with:
       arch: ${{ matrix.arch }}
-      os: depot-macos-latest
+      os: macos-latest
 
   release:
     needs: build
     if: github.event_name == 'push' && contains(github.ref, 'refs/tags/')
     name: Release macOS binaries of Ungoogled Chromium
     runs-on: macos-latest
+    permissions:
+      contents: write
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
